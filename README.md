@@ -85,5 +85,5 @@ Invoke-RestMethod -Uri http://localhost:8082/api/auth/login -Method Post -Conten
 ## Status
 - [x] Course Service
 - [x] Enrollment and Auth Service (JWT, roles)
-- [ ] Backend tests
+- [x] Backend tests
 - [ ] React frontend
