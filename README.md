@@ -87,3 +87,4 @@ Invoke-RestMethod -Uri http://localhost:8082/api/auth/login -Method Post -Conten
 - [x] Enrollment and Auth Service (JWT, roles)
 - [x] Backend tests
 - [x] React frontend
+Then open http://localhost:5173
