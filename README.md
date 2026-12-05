@@ -20,7 +20,7 @@ A full-stack training course platform. Students browse and enroll in courses; ad
 |---|---|---|
 | Course Service | 8081 | Course CRUD and search. Reads are public; writes need an ADMIN token. |
 | Enrollment Service | 8082 | Register, login (JWT), enrollments. Calls the Course Service to verify a course exists. |
-| Frontend (React) | 5173 | In progress. |
+| Frontend (React) | 5173 | Web app for students and admins: browse and enroll in courses, manage the catalog. Calls both services through a Vite proxy. |
 | MySQL | 3306 | One database per service: `skillconnect_course` and `skillconnect_enrollment`. |
 
 ## Tech stack
@@ -86,4 +86,4 @@ Invoke-RestMethod -Uri http://localhost:8082/api/auth/login -Method Post -Conten
 - [x] Course Service
 - [x] Enrollment and Auth Service (JWT, roles)
 - [x] Backend tests
-- [ ] React frontend
+- [x] React frontend
