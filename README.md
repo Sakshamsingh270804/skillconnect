@@ -115,19 +115,27 @@ Open http://localhost:5173.
 - Duplicate enrollment is handled: an enrolled course shows "You are enrolled" instead of the Enroll button.
 - Loading skeletons, responsive layout, fees shown in INR.
 
+
 ## Screenshots
 
-| Home | Login |
-|---|---|
-| ![Home](docs/screenshots/home.png) | ![Login](docs/screenshots/login.png) |
+### Home
+![Home](docs/screenshots/home.png)
 
-| Course details | My enrollments |
-|---|---|
-| ![Course details](docs/screenshots/course-details.png) | ![My enrollments](docs/screenshots/my-enrollments.png) |
+### Login
+![Login](docs/screenshots/login.png)
 
-| Admin dashboard | Form validation |
-|---|---|
-| ![Admin dashboard](docs/screenshots/admin-dashboard.png) | ![Form validation](docs/screenshots/validation.png) |
+### Course Details
+![Course Details](docs/screenshots/course-details.png)
+
+### My Enrollments
+![My Enrollments](docs/screenshots/my-enrollments.png)
+
+### Admin Dashboard
+![Admin Dashboard](docs/screenshots/admin-dashboard.png)
+
+### Form Validation
+![Form Validation](docs/screenshots/validation.png)
+
 
 ## Frontend test cases
 
