@@ -93,7 +93,7 @@ npm install
 npm run dev
 ```
 
-Open http://localhost:5173.
+Open https://skillconnect-rho-sage.vercel.app/
 
 ### Pages
 
@@ -161,4 +161,4 @@ Open http://localhost:5173.
 - [x] Enrollment and Auth Service (JWT, roles)
 - [x] Backend tests
 - [x] React frontend
-Then open http://localhost:5173
+Then open https://skillconnect-rho-sage.vercel.app/
