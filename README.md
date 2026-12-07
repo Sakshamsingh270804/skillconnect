@@ -162,3 +162,4 @@ Open https://skillconnect-rho-sage.vercel.app/
 - [x] Backend tests
 - [x] React frontend
 Then open https://skillconnect-rho-sage.vercel.app/
+- Contributors email- sakshamsingh270804@gmail.com
