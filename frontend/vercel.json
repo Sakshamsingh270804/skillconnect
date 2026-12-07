@@ -1,0 +1,7 @@
+{
+  "rewrites": [
+    { "source": "/course-api/:path*", "destination": "https://skillconnect-by5o.onrender.com/:path*" },
+    { "source": "/enroll-api/:path*", "destination": "https://skillconnect-enroll.onrender.com/:path*" },
+    { "source": "/(.*)", "destination": "/index.html" }
+  ]
+}
