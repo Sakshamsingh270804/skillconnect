@@ -24,7 +24,7 @@ A full-stack training course platform. Students browse and enroll in courses; ad
 | MySQL | 3306 | One database per service: `skillconnect_course` and `skillconnect_enrollment`. |
 
 ## Tech stack
-Java 21, Spring Boot, Spring Data JPA, Spring Security, JWT (jjwt), MySQL, Maven, React (Vite).
+Java 21, Spring Boot, Spring Data JPA, Spring Security, JWT (jjwt), MySQL, Maven, React (Vite), React Router, TanStack Query, Axios, Tailwind CSS.
 
 ## Getting started
 
@@ -81,6 +81,72 @@ The databases and tables are created automatically on first run.
 ```
 Invoke-RestMethod -Uri http://localhost:8082/api/auth/login -Method Post -ContentType "application/json" -Body '{"email":"admin@skillconnect.com","password":"admin123"}'
 ```
+## Frontend
+
+A React single-page app (Vite) that talks to both microservices. In development, a Vite proxy forwards `/course-api` to the Course Service (8081) and `/enroll-api` to the Enrollment Service (8082), so no CORS setup is needed.
+
+**Run it** (after both services are running):
+
+```
+cd frontend
+npm install
+npm run dev
+```
+
+Open http://localhost:5173.
+
+### Pages
+
+| Route | Page | Access |
+|---|---|---|
+| `/` | Course listing with search and category filter | Public |
+| `/courses/:id` | Course details and Enroll button | Public (enrolling needs login) |
+| `/login`, `/register` | Authentication forms | Public |
+| `/my-enrollments` | The student's enrollments | Student |
+| `/admin/courses` | Admin dashboard: add, update, delete courses | Admin |
+
+### Frontend highlights
+
+- Components, props and state, controlled forms, React Router and API calls with Axios.
+- JWT stored after login; the token is attached to every request automatically.
+- Role-based routes: students cannot open the admin dashboard.
+- Form validation with inline messages (email format, password length, matching passwords, required course fields, non-negative fee).
+- Success and error notices for login, sign-up, enrolling and every course change.
+- Duplicate enrollment is handled: an enrolled course shows "You are enrolled" instead of the Enroll button.
+- Loading skeletons, responsive layout, fees shown in INR.
+
+## Screenshots
+
+| Home | Login |
+|---|---|
+| ![Home](docs/screenshots/home.png) | ![Login](docs/screenshots/login.png) |
+
+| Course details | My enrollments |
+|---|---|
+| ![Course details](docs/screenshots/course-details.png) | ![My enrollments](docs/screenshots/my-enrollments.png) |
+
+| Admin dashboard | Form validation |
+|---|---|
+| ![Admin dashboard](docs/screenshots/admin-dashboard.png) | ![Form validation](docs/screenshots/validation.png) |
+
+## Frontend test cases
+
+| # | Test | Expected result | Result |
+|---|---|---|---|
+| 1 | Log in with empty email | "Email is required." | Pass |
+| 2 | Log in with a wrong password | "Invalid email or password" | Pass |
+| 3 | Add a course with fee -99 | "Fee must be 0 or more." and nothing is saved | Pass |
+| 4 | Log in as admin | Opens the admin dashboard with a welcome notice | Pass |
+| 5 | Register with mismatched passwords | "Passwords do not match." | Pass |
+| 6 | Register a new student | Success notice, then redirect to Log in | Pass |
+| 7 | Add a course with valid data | "Course added." and the row appears | Pass |
+| 8 | Edit a course | "Course updated." and the table changes | Pass |
+| 9 | Delete a course | Confirmation, then "Course deleted." | Pass |
+| 10 | Search for "Programming" | Matching courses are listed | Pass |
+| 11 | Enroll in a course as a student | "You are enrolled in ..." notice | Pass |
+| 12 | Open the same course again | Shows "You are enrolled", no Enroll button | Pass |
+| 13 | Open My enrollments | Course listed with date and ENROLLED status | Pass |
+| 14 | Student opens `/admin/courses` | Redirected to the home page | Pass |
 
 ## Status
 - [x] Course Service

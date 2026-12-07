@@ -1,23 +1,35 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
+import { useToast } from "../context/Toast";
 import { errorMessage } from "../api/clients";
+import { validateRegister } from "../utils/validate";
+import Field, { inputClass } from "../components/Field";
 
 export default function Register() {
   const { register } = useAuth();
+  const toast = useToast();
   const navigate = useNavigate();
-  const [form, setForm] = useState({ name: "", email: "", password: "" });
+  const [form, setForm] = useState({ name: "", email: "", password: "", confirm: "" });
+  const [errors, setErrors] = useState({});
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
 
-  const set = (k) => (e) => setForm({ ...form, [k]: e.target.value });
+  const set = (k) => (e) => {
+    setForm({ ...form, [k]: e.target.value });
+    setErrors({ ...errors, [k]: undefined });
+  };
 
   const submit = async (e) => {
     e.preventDefault();
     setError("");
+    const v = validateRegister(form);
+    setErrors(v);
+    if (Object.keys(v).length) return;
     setBusy(true);
     try {
-      await register(form.name, form.email, form.password);
+      await register(form.name.trim(), form.email.trim(), form.password);
+      toast.success("Account created. Please log in.");
       navigate("/login", { state: { registered: true } });
     } catch (err) {
       setError(errorMessage(err, "Could not create the account. That email may already be registered."));
@@ -28,18 +40,24 @@ export default function Register() {
 
   return (
     <div className="panel mx-auto max-w-sm">
-      <h1 className="mb-1 text-2xl font-extrabold tracking-tight">Create your account</h1>
-      <form onSubmit={submit} className="mt-4 space-y-4">
-        <div><label className="label" htmlFor="name">Name</label>
-          <input id="name" className="input" required value={form.name} onChange={set("name")} autoComplete="name" /></div>
-        <div><label className="label" htmlFor="email">Email</label>
-          <input id="email" className="input" type="email" required value={form.email} onChange={set("email")} autoComplete="email" /></div>
-        <div><label className="label" htmlFor="password">Password</label>
-          <input id="password" className="input" type="password" required minLength={6} value={form.password} onChange={set("password")} autoComplete="new-password" /></div>
-        {error && <p className="text-sm text-red-700">{error}</p>}
+      <h1 className="text-2xl font-extrabold tracking-tight">Create your account</h1>
+      <form onSubmit={submit} noValidate className="mt-5 space-y-4">
+        <Field label="Full name" id="name" error={errors.name}>
+          <input id="name" className={inputClass(errors.name)} value={form.name} onChange={set("name")} autoComplete="name" />
+        </Field>
+        <Field label="Email" id="email" error={errors.email}>
+          <input id="email" type="email" className={inputClass(errors.email)} value={form.email} onChange={set("email")} autoComplete="email" />
+        </Field>
+        <Field label="Password" id="password" error={errors.password} hint="At least 6 characters.">
+          <input id="password" type="password" className={inputClass(errors.password)} value={form.password} onChange={set("password")} autoComplete="new-password" />
+        </Field>
+        <Field label="Confirm password" id="confirm" error={errors.confirm}>
+          <input id="confirm" type="password" className={inputClass(errors.confirm)} value={form.confirm} onChange={set("confirm")} autoComplete="new-password" />
+        </Field>
+        {error && <p className="rounded-md bg-red-50 px-3 py-2 text-sm text-red-800" role="alert">{error}</p>}
         <button className="btn w-full" disabled={busy}>{busy ? "Creating account..." : "Sign up"}</button>
       </form>
-      <p className="mt-4 text-sm text-slate-600">Already have an account? <Link className="font-semibold text-brand" to="/login">Log in</Link></p>
+      <p className="mt-5 text-sm text-slate-600">Already have an account? <Link className="font-semibold text-brand" to="/login">Log in</Link></p>
     </div>
   );
 }

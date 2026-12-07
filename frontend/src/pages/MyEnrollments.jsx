@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
+import { formatDate } from "../utils/format";
 import { courseApi, enrollApi, errorMessage } from "../api/clients";
 
 export default function MyEnrollments() {
@@ -32,7 +33,7 @@ export default function MyEnrollments() {
               <div>
                 <Link to={`/courses/${e.courseId}`} className="font-bold hover:text-brand">{title}</Link>
                 {e.enrollmentDate && (
-                  <p className="text-sm text-slate-500">Enrolled on {new Date(e.enrollmentDate).toLocaleDateString()}</p>
+                  <p className="text-sm text-slate-500">Enrolled on {formatDate(e.enrollmentDate)}</p>
                 )}
               </div>
               {e.status && <span className="rounded-md bg-teal-50 px-2.5 py-1 text-xs font-semibold text-brand">{e.status}</span>}
